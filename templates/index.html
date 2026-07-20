@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Digital Twin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="dashboard">
+    <header>
+      <div><p class="eyebrow">LIVE SYSTEM MONITOR</p><h1>PC Digital Twin</h1><p id="connection-status" class="status">● Connecting…</p></div>
+      <div class="clock"><span id="current-time">--:--:--</span><small id="uptime">Uptime: --</small></div>
+    </header>
+
+    <section class="identity card"><div class="icon">◈</div><div><span>Computer</span><strong id="hostname">Loading…</strong><small id="operating-system">Loading system information</small></div><div><span>CPU</span><strong id="cpu-name">Loading…</strong><small id="cpu-details">-- cores</small></div></section>
+
+    <section class="metrics-grid">
+      <article class="metric-card"><div class="card-title"><span>CPU Usage</span><b id="cpu-usage">--%</b></div><div class="bar"><i id="cpu-bar"></i></div><p><span id="cpu-frequency">-- MHz</span><span id="cpu-temperature">Temp: --</span></p></article>
+      <article class="metric-card"><div class="card-title"><span>Memory</span><b id="memory-usage">--%</b></div><div class="bar"><i id="memory-bar"></i></div><p><span id="memory-used">-- GB used</span><span id="memory-total">-- GB total</span></p></article>
+      <article class="metric-card"><div class="card-title"><span>Disk</span><b id="disk-usage">--%</b></div><div class="bar"><i id="disk-bar"></i></div><p><span id="disk-free">-- GB free</span><span id="disk-total">-- GB total</span></p></article>
+      <article class="metric-card"><div class="card-title"><span>Battery</span><b id="battery-percent">N/A</b></div><div class="bar"><i id="battery-bar"></i></div><p><span id="battery-state">No battery detected</span><span id="gpu-usage">GPU: N/A</span></p></article>
+    </section>
+
+    <section class="network card"><div><span class="label">Network traffic</span><div class="network-values"><strong>↓ <span id="download-speed">0.000</span> MiB/s</strong><strong>↑ <span id="upload-speed">0.000</span> MiB/s</strong></div></div><small>Total received/sent: <span id="network-total">--</span></small></section>
+
+    <section class="charts-grid">
+      <article class="chart-card"><h2>CPU Usage</h2><canvas id="cpu-chart"></canvas></article>
+      <article class="chart-card"><h2>Memory Usage</h2><canvas id="memory-chart"></canvas></article>
+      <article class="chart-card"><h2>Disk Usage</h2><canvas id="disk-chart"></canvas></article>
+      <article class="chart-card"><h2>Network Speed</h2><canvas id="network-chart"></canvas></article>
+    </section>
+
+    <section class="processes card"><h2>Top CPU Processes</h2><div class="process-header"><span>Process</span><span>CPU</span><span>Memory</span></div><div id="process-list"><p>Waiting for data…</p></div></section>
+  </main>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/socket.js') }}"></script>
+</body>
+</html>
